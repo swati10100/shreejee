@@ -15,7 +15,9 @@ import AdminOrders from './pages/AdminOrders.jsx';
 
 import MyOrder from './pages/MyOrders.jsx';
 
-const API_URL = 'http://localhost:3000/products';
+const API_URL = `${API_BASE_URL}/products`;
+
+import API_BASE_URL from './utils/api.js'
 
 /*
   LIVE IMAGES: yahan online image ke URL paste karo (Unsplash, Pexels, apna CDN, kuch bhi).

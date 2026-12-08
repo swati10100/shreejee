@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Register.css'; // Login aur Register ka design same hai, isliye ek hi CSS
+import API_BASE_URL from "../utils/api.js";
 
-const API_URL = 'http://localhost:3000/auth/login';
+const API_URL = `${API_BASE_URL}/auth/login`;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const EyeIcon = ({ off }) => (

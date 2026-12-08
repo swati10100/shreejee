@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './AdminLogin.css';
 import LoadingSpinner from './LoadingSpinner.jsx';
+import API_BASE_URL from "../utils/api.js";
 
-const ADMIN_LOGIN_URL = 'http://localhost:3000/admin/login';
+const ADMIN_LOGIN_URL = `${API_BASE_URL}/admin/login`;
 
 const EyeIcon = ({ off }) => (
   <svg

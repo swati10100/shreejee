@@ -1,8 +1,9 @@
 // ye file frontend ke refresh endpoint ko request bhejti hai.
+import API_BASE_URL from "./api.js";
 
 const refreshAccessToken = async()=>{
     try {
-        const response = await fetch('http://localhost:3000/auth/refresh',{
+        const response = await fetch(`${API_BASE_URL}/auth/refresh`,{
             method:'POST',
             credentials:'include'
         });

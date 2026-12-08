@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import './AdminAddProduct.css';
+import API_BASE_URL from "../utils/api.js";
 
-const PRODUCTS_API_URL = 'http://localhost:3000/products';
+const PRODUCTS_API_URL = `${API_BASE_URL}/products`;
 
 const INITIAL_FORM = {
   name: '',

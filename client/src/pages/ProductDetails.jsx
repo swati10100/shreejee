@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import './ProductDetails.css';
+import API_BASE_URL from "../utils/api.js";
 
-const GET_PRODUCTS_API_URL = 'http://localhost:3000/products';
+const GET_PRODUCTS_API_URL = `${API_BASE_URL}/products`;
 
 const formatPrice = (value) => `₹${Number(value || 0).toLocaleString('en-IN')}`;
 

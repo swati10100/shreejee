@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import "./AdminOrders.css";
 import LoadingSpinner from "./LoadingSpinner.jsx";
+import API_BASE_URL from "../utils/api.js";
 
 function AdminOrder() {
     const [orders, setOrders] = useState([]);
@@ -12,8 +13,7 @@ function AdminOrder() {
             try {
                 const token = localStorage.getItem("adminToken");
 
-                const response = await fetch(
-                    "http://localhost:3000/admin/orders",
+                const response = await fetch(`${API_BASE_URL}/admin/orders`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`

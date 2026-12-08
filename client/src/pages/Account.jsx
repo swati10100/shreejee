@@ -1,6 +1,8 @@
 import './Account.css';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import API_BASE_URL from "../utils/api.js";
+
 
 const NAV_ITEMS = [
   {
@@ -53,7 +55,7 @@ function Account() {
   const handleLogout = async () => {
     setLoggingOut(true);
     try {
-      const response = await fetch('http://localhost:3000/auth/logout', {
+      const response = await fetch(`${API_BASE_URL}/auth/logout`, {
         method: 'POST',
         credentials: 'include',
       });

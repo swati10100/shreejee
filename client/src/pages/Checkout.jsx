@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Checkout.css';
 import apiFetch from '../utils/apiFetch.js';
+import API_BASE_URL from "../utils/api.js";
 
 const formatPrice = (value) =>
   `₹${Number(value || 0).toLocaleString('en-IN')}`;
@@ -118,7 +119,7 @@ function Checkout({ products = [] }) {
 
     setSubmitting(true);
     try {
-      const response = await apiFetch('http://localhost:3000/order/orders', {
+      const response = await apiFetch(`${API_BASE_URL}/order/orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

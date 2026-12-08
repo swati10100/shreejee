@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Register.css';
+import API_BASE_URL from "../utils/api.js";
 
-const API_URL = 'http://localhost:3000/auth/register';
+const API_URL = `${API_BASE_URL}/auth/register`;
 const MIN_PASSWORD = 6; // backend ka rule alag ho to yahan badal do
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

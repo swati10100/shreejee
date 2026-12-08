@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './AdminDashboard.css';
 import Sidebar from '../components/Sidebar';
+import API_BASE_URL from "../utils/api.js";
 
-const ADMIN_STATS_URL = 'http://localhost:3000/admin/stats';
+const ADMIN_STATS_URL = `${API_BASE_URL}/admin/stats`;
 
 function AdminDashboard() {
   const navigate = useNavigate();

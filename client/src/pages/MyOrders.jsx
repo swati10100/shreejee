@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './MyOrders.css';
+import API_BASE_URL from "../utils/api.js";
 
 const formatPrice = (value) =>
   `₹${Number(value || 0).toLocaleString('en-IN')}`;
@@ -24,7 +25,7 @@ function MyOrder() {
           return;
         }
 
-        const response = await fetch('http://localhost:3000/order/my-orders', {
+        const response = await fetch(`${API_BASE_URL}/order/my-orders`, {
           method: 'GET',
           headers: {
             Authorization: `Bearer ${token}`,
