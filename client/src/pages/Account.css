@@ -1,0 +1,472 @@
+/* ---------- Account Page: Shree Jee Luxury + Smart Board Ready ---------- */
+
+.account-page {
+  font-size: 1rem;
+  min-height: 100svh;
+  padding: 6.4em 5% 4.5em;
+  background:
+    radial-gradient(circle at top right, rgba(236, 218, 210, 0.55), transparent 45%),
+    var(--beige, #f4ede3);
+  color: var(--ink, #26191a);
+}
+
+.account-container {
+  display: grid;
+  grid-template-columns: minmax(16.5em, 20em) minmax(0, 1fr);
+  align-items: start;
+  gap: 2em;
+  max-width: 90em;
+  margin: 0 auto;
+}
+
+/* ---------- Sidebar ---------- */
+
+.account-sidebar {
+  padding: 1.6em;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--line, #e6d9ca);
+  border-radius: 1em;
+  box-shadow: 0 1em 2.5em -1.8em rgba(58, 15, 23, 0.32);
+}
+
+html.smart-board-mode .account-sidebar {
+  border-width: 2px;
+  padding: 1.8em;
+}
+
+.account-member-card {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-bottom: 1.3em;
+  border-bottom: 1px solid var(--line, #e6d9ca);
+}
+
+html.smart-board-mode .account-member-card {
+  border-bottom-width: 2px;
+}
+
+.account-avatar {
+  flex-shrink: 0;
+  width: 3.1em;
+  height: 3.1em;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, var(--maroon, #7a2331), var(--maroon-deep, #3a0f17));
+  border: 2px solid var(--gold, #b8914f);
+  color: #fff8ed;
+  font-family: var(--display, 'Playfair Display', Georgia, serif);
+  font-size: 1.15em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.account-member-meta {
+  min-width: 0;
+}
+
+.account-badge {
+  display: inline-block;
+  margin-bottom: 0.25em;
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold, #b8914f);
+}
+
+.account-member-meta h2 {
+  margin: 0;
+  font-family: var(--display, 'Playfair Display', Georgia, serif);
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--green, #0f3d2e);
+  word-break: break-word;
+}
+
+.account-member-email {
+  margin: 0.25em 0 0;
+  font-size: 0.86em;
+  color: var(--muted, #6f5f57);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  margin-top: 1.35em;
+}
+
+.account-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  width: 100%;
+  min-height: 3.2em;
+  padding: 0.75em 1em;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink, #26191a);
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0.65em;
+  font-family: inherit;
+  font-size: 0.98em;
+  font-weight: 500;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+html.smart-board-mode .account-sidebar button {
+  min-height: 3.8em;
+  padding: 0.9em 1.15em;
+  border-width: 2px;
+  font-weight: 600;
+}
+
+.account-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted, #6f5f57);
+  flex-shrink: 0;
+}
+
+.account-sidebar button:hover {
+  background: var(--surface-soft, #fbf7f1);
+  border-color: var(--line, #e6d9ca);
+}
+
+.account-sidebar button.active {
+  background: linear-gradient(90deg, rgba(236, 218, 210, 0.65), rgba(251, 247, 241, 0.9));
+  border-color: var(--gold, #b8914f);
+  color: var(--maroon, #7a2331);
+  font-weight: 600;
+}
+
+.account-sidebar button.active .account-nav-icon {
+  color: var(--maroon, #7a2331);
+}
+
+html.smart-board-mode .account-sidebar button.active {
+  background: var(--maroon, #5e1320);
+  border-color: var(--gold-light, #f3d79b);
+  color: #fff8ed;
+}
+
+html.smart-board-mode .account-sidebar button.active .account-nav-icon {
+  color: var(--gold-light, #f3d79b);
+}
+
+.account-sidebar .logout-btn {
+  margin-top: 0.6em;
+  padding-top: 0.85em;
+  border-top: 1px solid var(--line, #e6d9ca);
+  border-radius: 0 0 0.65em 0.65em;
+  color: var(--maroon, #7a2331);
+}
+
+html.smart-board-mode .account-sidebar .logout-btn {
+  border-top-width: 2px;
+  border-radius: 0.65em;
+}
+
+.account-sidebar .logout-btn .account-nav-icon {
+  color: var(--maroon, #7a2331);
+}
+
+.account-sidebar .logout-btn:hover {
+  background: rgba(122, 35, 49, 0.08);
+  border-color: rgba(122, 35, 49, 0.25);
+}
+
+/* ---------- Main Content ---------- */
+
+.account-content {
+  padding: 2.2em 2.4em;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--line, #e6d9ca);
+  border-radius: 1em;
+  min-height: 26em;
+  box-shadow: 0 1em 2.5em -1.8em rgba(58, 15, 23, 0.32);
+}
+
+html.smart-board-mode .account-content {
+  border-width: 2px;
+  padding: 2.5em;
+}
+
+.account-header {
+  padding-bottom: 1.4em;
+  border-bottom: 1px solid var(--line, #e6d9ca);
+}
+
+html.smart-board-mode .account-header {
+  border-bottom-width: 2px;
+}
+
+.account-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.45em;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--maroon, #7a2331);
+}
+
+.account-header h1 {
+  margin: 0;
+  font-family: var(--display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.85em, 3vw, 2.5em);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--green, #0f3d2e);
+}
+
+html.smart-board-mode .account-header h1 {
+  font-weight: 600;
+}
+
+.account-subtitle {
+  margin: 0.4em 0 0;
+  font-family: var(--accent, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.28em;
+  font-weight: 500;
+  color: var(--muted, #6f5f57);
+}
+
+/* ---------- Guest Banner ---------- */
+
+.account-guest-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2em;
+  margin-top: 1.6em;
+  padding: 1.3em 1.5em;
+  border-radius: 0.8em;
+  background: linear-gradient(135deg, var(--maroon-deep, #3a0f17), var(--maroon, #7a2331));
+  border: 1px solid var(--gold, #b8914f);
+  color: #fff8ed;
+}
+
+html.smart-board-mode .account-guest-banner {
+  border-width: 2px;
+}
+
+.account-guest-banner h3 {
+  margin: 0 0 0.25em;
+  font-family: var(--display, 'Playfair Display', Georgia, serif);
+  font-size: 1.2em;
+  font-weight: 500;
+  color: var(--gold-light, #dcc08a);
+}
+
+.account-guest-banner p {
+  margin: 0;
+  font-size: 0.95em;
+  color: rgba(255, 248, 237, 0.88);
+}
+
+.account-guest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+}
+
+/* ---------- Buttons ---------- */
+
+.account-btn-primary,
+.account-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1em;
+  padding: 0 1.6em;
+  border-radius: 0.45em;
+  font-size: 0.94em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+html.smart-board-mode .account-btn-primary,
+html.smart-board-mode .account-btn-secondary {
+  min-height: 3.7em;
+  padding: 0 2em;
+  border-width: 2px;
+}
+
+.account-btn-primary {
+  background: linear-gradient(135deg, var(--gold-light, #dcc08a), var(--gold, #b8914f));
+  color: var(--maroon-deep, #3a0f17);
+  border: 1px solid var(--gold, #b8914f);
+}
+
+.account-btn-primary:hover {
+  background: var(--gold-light, #dcc08a);
+  transform: translateY(-1px);
+}
+
+.account-btn-secondary {
+  background: var(--surface-soft, #fbf7f1);
+  color: var(--green, #0f3d2e);
+  border: 1px solid var(--line, #e6d9ca);
+}
+
+.account-btn-secondary:hover {
+  border-color: var(--gold, #b8914f);
+  background: #ffffff;
+}
+
+/* ---------- Profile Info Grid ---------- */
+
+.profile-details {
+  margin-top: 1.8em;
+}
+
+.profile-details h2 {
+  margin: 0 0 1em;
+  font-family: var(--accent, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.45em;
+  font-weight: 700;
+  color: var(--green, #0f3d2e);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1em;
+}
+
+.info-tile {
+  padding: 1.15em 1.3em;
+  border-radius: 0.75em;
+  background: var(--surface-soft, #fbf7f1);
+  border: 1px solid var(--line, #e6d9ca);
+}
+
+html.smart-board-mode .info-tile {
+  border-width: 2px;
+  padding: 1.35em 1.5em;
+}
+
+.info-label {
+  display: block;
+  margin-bottom: 0.35em;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted, #6f5f57);
+}
+
+.info-value {
+  margin: 0;
+  font-size: 1.08em;
+  font-weight: 600;
+  color: var(--ink, #26191a);
+  word-break: break-word;
+}
+
+/* ---------- Empty States (Orders & Addresses) ---------- */
+
+.orders-section,
+.addresses-section {
+  margin-top: 1.8em;
+}
+
+.empty-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.8em 1.6em;
+  border-radius: 0.85em;
+  background: var(--surface-soft, #fbf7f1);
+  border: 1px dashed var(--gold, #b8914f);
+}
+
+html.smart-board-mode .empty-state-card {
+  border-width: 2px;
+  border-style: solid;
+}
+
+.empty-state-icon {
+  width: 3.6em;
+  height: 3.6em;
+  margin-bottom: 1em;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(236, 218, 210, 0.7);
+  border: 1px solid var(--gold, #b8914f);
+  color: var(--maroon, #7a2331);
+}
+
+.empty-state-card h2 {
+  margin: 0 0 0.4em;
+  font-family: var(--display, 'Playfair Display', Georgia, serif);
+  font-size: 1.45em;
+  font-weight: 500;
+  color: var(--green, #0f3d2e);
+}
+
+.empty-state-card p {
+  max-width: 28em;
+  margin: 0 0 1.5em;
+  font-size: 1em;
+  line-height: 1.55;
+  color: var(--muted, #6f5f57);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .account-container {
+    grid-template-columns: 1fr;
+    gap: 1.3em;
+  }
+
+  .account-sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .account-sidebar button {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .account-sidebar .logout-btn {
+    margin-top: 0;
+    padding-top: 0.75em;
+    border-top: 1px solid transparent;
+    border-radius: 0.65em;
+  }
+}
+
+@media (max-width: 600px) {
+  .account-page {
+    padding: 5.8em 1.1em 3.2em;
+  }
+
+  .account-sidebar,
+  .account-content {
+    padding: 1.35em;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}

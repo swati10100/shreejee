@@ -1,0 +1,284 @@
+/* ---------- Admin Login: Shree Jee Luxury + Smart Board Ready ---------- */
+
+.admin-login {
+  --green: #0f3d2e;
+  --green-deep: #0a2a20;
+  --maroon: #7a2331;
+  --maroon-deep: #3a0f17;
+  --gold: #b8914f;
+  --gold-light: #dcc08a;
+  --rose: #ecdad2;
+  --beige: #f4ede3;
+  --surface-soft: #fbf7f1;
+  --card: #ffffff;
+  --ink: #26191a;
+  --muted: #6f5f57;
+  --line: #e6d9ca;
+
+  --display: 'Playfair Display', Georgia, serif;
+  --accent: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  font-size: 1rem;
+  font-family: var(--body);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5em 1.25em;
+  background:
+    radial-gradient(circle at top, rgba(122, 35, 49, 0.12), transparent 55%),
+    var(--beige);
+  color: var(--ink);
+}
+
+html.smart-board-mode .admin-login {
+  --green: #07281d;
+  --maroon: #5e1320;
+  --maroon-deep: #24060c;
+  --gold: #9a7028;
+  --gold-light: #f3d79b;
+  --beige: #faf5ed;
+  --surface-soft: #ffffff;
+  --ink: #12090a;
+  --muted: #3d312c;
+  --line: #bfa98e;
+}
+
+.admin-login *,
+.admin-login *::before,
+.admin-login *::after {
+  box-sizing: border-box;
+}
+
+.admin-login :focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.admin-login-card {
+  position: relative;
+  width: 100%;
+  max-width: 28em;
+  padding: 2.4em 2.2em;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.9em;
+  box-shadow: 0 1.6em 3em -2em rgba(58, 15, 23, 0.45);
+}
+
+html.smart-board-mode .admin-login-card {
+  border-width: 2.5px;
+  border-color: var(--gold);
+  padding: 2.8em 2.5em;
+}
+
+.admin-login-header {
+  text-align: center;
+  margin-bottom: 1.8em;
+}
+
+.admin-brand {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--maroon);
+  margin-bottom: 0.5em;
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 0.25em 0.8em;
+  border-radius: 999px;
+  background: rgba(15, 61, 46, 0.08);
+  border: 1px solid rgba(184, 145, 79, 0.45);
+  color: var(--green);
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.8em;
+}
+
+.admin-login .heading {
+  margin: 0 0 0.35em;
+  font-family: var(--display);
+  font-size: clamp(1.85em, 3vw, 2.3em);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--green);
+}
+
+html.smart-board-mode .admin-login .heading {
+  font-weight: 600;
+}
+
+.admin-subtitle {
+  margin: 0;
+  font-family: var(--accent);
+  font-size: 1.2em;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.admin-error-banner {
+  margin-bottom: 1.4em;
+  padding: 0.9em 1.1em;
+  border-left: 3.5px solid var(--maroon);
+  border-radius: 0.4em;
+  background: var(--rose);
+  color: var(--maroon-deep);
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+.admin-login form {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.35em;
+}
+
+.admin-login form label {
+  font-size: 0.92em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+  color: var(--ink);
+}
+
+.admin-login form input {
+  width: 100%;
+  min-height: 3.4em;
+  padding: 0 1em;
+  border: 1.5px solid var(--line);
+  border-radius: 0.45em;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1em;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.smart-board-mode .admin-login form input {
+  min-height: 4em;
+  border-width: 2px;
+  background: #ffffff;
+}
+
+.admin-login form input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(184, 145, 79, 0.28);
+}
+
+.admin-input-wrap {
+  position: relative;
+}
+
+.admin-input-wrap input {
+  padding-right: 3.5em;
+}
+
+.admin-eye {
+  position: absolute;
+  top: 50%;
+  right: 0.35em;
+  transform: translateY(-50%);
+  width: 2.8em;
+  height: 2.8em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.4em;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+html.smart-board-mode .admin-eye {
+  width: 3.3em;
+  height: 3.3em;
+}
+
+.admin-eye:hover {
+  color: var(--green);
+}
+
+.admin-submit-btn {
+  width: 100%;
+  min-height: 3.7em;
+  margin-top: 0.3em;
+  padding: 0 1.4em;
+  background: var(--green);
+  color: #fff8ed;
+  border: none;
+  border-radius: 0.45em;
+  font-family: inherit;
+  font-size: 0.98em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.25s ease, opacity 0.2s ease, transform 0.15s ease;
+}
+
+html.smart-board-mode .admin-submit-btn {
+  min-height: 4.3em;
+  border: 2px solid var(--gold-light);
+}
+
+.admin-submit-btn:hover:not(:disabled) {
+  background: var(--maroon);
+}
+
+.admin-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.admin-footer-link {
+  margin-top: 1.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.admin-footer-link a {
+  color: var(--maroon);
+  font-size: 0.92em;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 480px) {
+  .admin-login-card {
+    padding: 1.8em 1.3em;
+  }
+}
+
+@media (pointer: coarse) {
+  .admin-login form input {
+    min-height: 3.8em;
+  }
+
+  .admin-eye {
+    width: 3.2em;
+    height: 3.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login * {
+    transition: none !important;
+  }
+}

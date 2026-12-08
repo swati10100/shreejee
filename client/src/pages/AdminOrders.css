@@ -1,0 +1,283 @@
+
+.admin-orders {
+    padding: 25px;
+    width: 100%;
+    color: #252525;
+}
+
+.orders-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.orders-heading h2 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.orders-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.total-orders {
+    background: white;
+    padding: 12px 20px;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.total-orders span {
+    font-size: 12px;
+    color: #777;
+}
+
+.total-orders strong {
+    font-size: 22px;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.order-card {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.order-header {
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+}
+
+.order-label {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.order-header h3 {
+    font-size: 14px;
+    margin-top: 5px;
+    word-break: break-all;
+}
+
+.order-status {
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #fff2d9;
+    color: #a66a00;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.order-status.delivered {
+    background: #e4f7eb;
+    color: #168044;
+}
+
+.order-status.cancelled {
+    background: #ffe8e8;
+    color: #c03939;
+}
+
+.order-status.shipped {
+    background: #e8f0ff;
+    color: #3266b5;
+}
+
+.order-status.processing {
+    background: #f0eaff;
+    color: #7043b5;
+}
+
+.order-body {
+    padding: 22px;
+}
+
+.order-section {
+    margin-bottom: 23px;
+}
+
+.order-section h4 {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.details-grid span,
+.order-summary span {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.details-grid p {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.delivery-address {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.ordered-products {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ordered-product {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+}
+
+.ordered-product img,
+.product-image-placeholder {
+    width: 70px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #f2f2f2;
+}
+
+.product-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #888;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h5 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.product-info span {
+    font-size: 12px;
+    color: #888;
+}
+
+.product-info p {
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.item-total {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.order-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+.order-summary strong {
+    font-size: 14px;
+}
+
+.grand-total strong {
+    font-size: 19px;
+    color: #8b5e3c;
+}
+
+.no-orders {
+    background: white;
+    padding: 50px 20px;
+    text-align: center;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+
+.no-orders p {
+    color: #888;
+    margin-top: 8px;
+}
+
+.orders-loading {
+    padding: 30px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .admin-orders {
+        padding: 15px;
+    }
+
+    .orders-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .orders-heading h2 {
+        font-size: 21px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .order-body {
+        padding: 15px;
+    }
+
+    .order-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grand-total {
+        grid-column: 1 / -1;
+    }
+
+    .ordered-product {
+        gap: 10px;
+    }
+
+    .ordered-product img,
+    .product-image-placeholder {
+        width: 58px;
+        height: 68px;
+    }
+
+    .product-info h5 {
+        font-size: 12px;
+    }
+
+    .item-total {
+        font-size: 12px;
+    }
+}

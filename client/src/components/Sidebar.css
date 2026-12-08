@@ -1,0 +1,255 @@
+/* ---------- Admin Sidebar: Shree Jee Luxury + Smart Board Ready ---------- */
+
+.sidebar {
+  --green: #0f3d2e;
+  --green-deep: #09261d;
+  --maroon: #7a2331;
+  --maroon-deep: #3a0f17;
+  --gold: #b8914f;
+  --gold-light: #dcc08a;
+  --beige: #f4ede3;
+  --ink-light: #f8f1e5;
+  --muted-light: rgba(248, 241, 229, 0.72);
+
+  --display: 'Playfair Display', Georgia, serif;
+  --body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  width: 16.5em;
+  min-width: 16.5em;
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%);
+  color: var(--ink-light);
+  padding: 2em 1.25em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  border-right: 1px solid rgba(184, 145, 79, 0.35);
+  box-shadow: 0.6em 0 2em -1.2em rgba(9, 38, 29, 0.55);
+  font-family: var(--body);
+  font-size: 1rem;
+  z-index: 20;
+}
+
+html.smart-board-mode .sidebar {
+  --green: #07281d;
+  --green-deep: #041912;
+  --gold: #c89d4c;
+  --gold-light: #f6dc9f;
+  width: 18.5em;
+  min-width: 18.5em;
+  border-right-width: 2.5px;
+  border-right-color: var(--gold);
+}
+
+.sidebar *,
+.sidebar *::before,
+.sidebar *::after {
+  box-sizing: border-box;
+}
+
+.sidebar :focus-visible {
+  outline: 2.5px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+/* ---------- Brand Header ---------- */
+
+.sidebar-brand {
+  padding: 0.3em 0.5em 1.4em;
+  border-bottom: 1px solid rgba(220, 192, 138, 0.25);
+}
+
+html.smart-board-mode .sidebar-brand {
+  border-bottom-width: 2px;
+  border-bottom-color: rgba(246, 220, 159, 0.45);
+}
+
+.sidebar-kicker {
+  display: block;
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.35em;
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.45em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+  line-height: 1.15;
+}
+
+/* ---------- Navigation Links ---------- */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 1.5em;
+}
+
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 3.1em;
+  padding: 0.65em 0.95em;
+  color: var(--muted-light);
+  text-decoration: none;
+  font-size: 0.96em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 0.5em;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+html.smart-board-mode .sidebar-link {
+  min-height: 3.8em;
+  padding: 0.8em 1.1em;
+  font-size: 1.05em;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+.sidebar-dot {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: rgba(220, 192, 138, 0.35);
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 248, 237, 0.08);
+  color: var(--ink-light);
+  border-color: rgba(220, 192, 138, 0.25);
+}
+
+.sidebar-link:hover .sidebar-dot {
+  background: var(--gold-light);
+}
+
+.sidebar-link.active {
+  background: rgba(184, 145, 79, 0.18);
+  color: #fff8ed;
+  font-weight: 600;
+  border-color: rgba(220, 192, 138, 0.55);
+}
+
+html.smart-board-mode .sidebar-link.active {
+  background: var(--gold);
+  color: #12090a;
+  border-color: var(--gold-light);
+}
+
+.sidebar-link.active .sidebar-dot {
+  background: var(--gold-light);
+  transform: scale(1.25);
+}
+
+html.smart-board-mode .sidebar-link.active .sidebar-dot {
+  background: #12090a;
+}
+
+/* ---------- Logout Button ---------- */
+
+.sidebar-footer {
+  padding-top: 1em;
+  border-top: 1px solid rgba(220, 192, 138, 0.22);
+}
+
+.sidebar-logout {
+  width: 100%;
+  min-height: 3.2em;
+  padding: 0 1.1em;
+  background: var(--maroon);
+  border: 1px solid rgba(220, 192, 138, 0.4);
+  border-radius: 0.5em;
+  color: #fff8ed;
+  font-family: inherit;
+  font-size: 0.94em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+html.smart-board-mode .sidebar-logout {
+  min-height: 3.9em;
+  font-size: 1.04em;
+  border-width: 2px;
+  border-color: var(--gold-light);
+}
+
+.sidebar-logout:hover {
+  background: var(--maroon-deep);
+  border-color: var(--gold-light);
+}
+
+/* ---------- Responsive / Mobile ---------- */
+
+@media (max-width: 720px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 1.2em 1.1em;
+    gap: 1em;
+    border-right: none;
+    border-bottom: 1px solid rgba(184, 145, 79, 0.35);
+  }
+
+  .sidebar-brand {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.8em;
+  }
+
+  .sidebar-nav {
+    gap: 0.9em;
+  }
+
+  .sidebar-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.45em;
+  }
+
+  .sidebar-link {
+    min-height: 2.7em;
+    padding: 0.45em 0.8em;
+    font-size: 0.88em;
+  }
+
+  .sidebar-footer {
+    padding-top: 0.6em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar * {
+    transition: none !important;
+  }
+}

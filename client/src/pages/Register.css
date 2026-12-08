@@ -1,0 +1,455 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap');
+
+/* ---------- Tokens (synced with App.css & smart-board-mode) ---------- */
+
+.rg-page {
+  --green: #0f3d2e;
+  --green-deep: #0a2a20;
+  --maroon: #7a2331;
+  --maroon-deep: #3a0f17;
+  --gold: #b8914f;
+  --gold-light: #dcc08a;
+  --rose: #ecdad2;
+  --beige: #f4ede3;
+  --surface-soft: #fbf7f1;
+  --card: #ffffff;
+  --ink: #26191a;
+  --muted: #6f5f57;
+  --line: #e6d9ca;
+
+  --display: 'Playfair Display', Georgia, serif;
+  --accent: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  font-size: 1rem;
+  font-family: var(--body);
+  color: var(--ink);
+  min-height: 100svh;
+  padding-top: 4.8em;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  background: var(--beige);
+}
+
+html.smart-board-mode .rg-page {
+  --green: #07281d;
+  --maroon: #5e1320;
+  --maroon-deep: #24060c;
+  --gold: #9a7028;
+  --gold-light: #f3d79b;
+  --beige: #faf5ed;
+  --surface-soft: #ffffff;
+  --ink: #12090a;
+  --muted: #3d312c;
+  --line: #bfa98e;
+}
+
+.rg-page *,
+.rg-page *::before,
+.rg-page *::after {
+  box-sizing: border-box;
+}
+
+.rg-page :focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Left brand panel ---------- */
+
+.rg-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3em;
+  padding: 3.5em 4em;
+  color: #f6ebd9;
+  background: linear-gradient(165deg, var(--maroon-deep) 0%, var(--maroon) 58%, #4f1a24 100%);
+  overflow: hidden;
+}
+
+.rg-aside::before {
+  content: '';
+  position: absolute;
+  inset: 1.4em;
+  border: 1px solid rgba(220, 192, 138, 0.42);
+  border-radius: 0.6em;
+  pointer-events: none;
+}
+
+html.smart-board-mode .rg-aside::before {
+  border-width: 2px;
+  border-color: var(--gold-light);
+}
+
+.rg-brand {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.25em;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold-light);
+}
+
+.rg-aside h2 {
+  margin: 0 0 0.6em;
+  max-width: 11em;
+  font-family: var(--display);
+  font-size: clamp(2.2em, 3.6vw, 3.4em);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #fff7ea;
+}
+
+.rg-aside h2 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.rg-aside p {
+  margin: 0;
+  max-width: 24em;
+  font-family: var(--accent);
+  font-size: 1.4em;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 246, 230, 0.9);
+}
+
+.rg-aside p.rg-brand {
+  font-family: var(--display);
+  font-size: 1.25em;
+}
+
+/* ---------- Form panel ---------- */
+
+.rg-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3em 5%;
+}
+
+.rg-card {
+  width: 100%;
+  max-width: 31em;
+  padding: 2.6em;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.9em;
+  box-shadow: 0 2em 3em -2.4em rgba(58, 15, 23, 0.45);
+}
+
+html.smart-board-mode .rg-card {
+  border-width: 2px;
+  padding: 2.9em;
+}
+
+.rg-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.45em;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+.rg-card h1 {
+  margin: 0 0 0.25em;
+  font-family: var(--display);
+  font-size: 2.15em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--green);
+}
+
+html.smart-board-mode .rg-card h1 {
+  font-weight: 600;
+}
+
+.rg-lead {
+  margin: 0 0 1.8em;
+  color: var(--muted);
+}
+
+/* ---------- Fields ---------- */
+
+.rg-field {
+  margin-bottom: 1.25em;
+}
+
+.rg-field label {
+  display: block;
+  margin-bottom: 0.5em;
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+.rg-field input {
+  width: 100%;
+  min-height: 3.5em;
+  padding: 0 1.15em;
+  border: 1.5px solid var(--line);
+  border-radius: 0.45em;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1em;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.smart-board-mode .rg-field input {
+  min-height: 4em;
+  border-width: 2px;
+  background: #ffffff;
+}
+
+.rg-field input::placeholder {
+  color: #9e8f85;
+}
+
+.rg-field input:hover {
+  border-color: var(--gold);
+}
+
+.rg-field input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(184, 145, 79, 0.28);
+}
+
+.rg-field.has-error input {
+  border-color: var(--maroon);
+  background: #fdf6f4;
+}
+
+.rg-error {
+  margin: 0.5em 0 0;
+  color: var(--maroon);
+  font-size: 0.86em;
+  font-weight: 600;
+}
+
+.rg-input-wrap {
+  position: relative;
+}
+
+.rg-input-wrap input {
+  padding-right: 3.6em;
+}
+
+.rg-eye {
+  position: absolute;
+  top: 50%;
+  right: 0.35em;
+  width: 2.9em;
+  height: 2.9em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 0.45em;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+html.smart-board-mode .rg-eye {
+  width: 3.4em;
+  height: 3.4em;
+}
+
+.rg-eye:hover {
+  color: var(--green);
+}
+
+/* ---------- Password strength ---------- */
+
+.rg-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-top: 0.7em;
+}
+
+.rg-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35em;
+}
+
+.rg-bars span {
+  height: 0.32em;
+  border-radius: 1em;
+  background: var(--line);
+  transition: background 0.25s ease;
+}
+
+.rg-bars.lvl-0 span:nth-child(1),
+.rg-bars.lvl-1 span:nth-child(-n + 1) { background: var(--maroon); }
+.rg-bars.lvl-2 span:nth-child(-n + 2) { background: var(--gold); }
+.rg-bars.lvl-3 span:nth-child(-n + 3) { background: #4a8566; }
+.rg-bars.lvl-4 span { background: var(--green); }
+
+.rg-meter small {
+  min-width: 5.5em;
+  text-align: right;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- Banner, submit, links ---------- */
+
+.rg-banner {
+  margin-bottom: 1.4em;
+  padding: 0.95em 1.15em;
+  border-left: 3.5px solid var(--maroon);
+  border-radius: 0.35em;
+  background: var(--rose);
+  color: var(--maroon-deep);
+  font-size: 0.94em;
+  font-weight: 600;
+}
+
+.rg-submit {
+  width: 100%;
+  min-height: 3.8em;
+  margin-top: 0.5em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.45em;
+  background: var(--green);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.98em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, opacity 0.2s ease, transform 0.15s ease;
+}
+
+html.smart-board-mode .rg-submit {
+  min-height: 4.3em;
+  border: 2px solid var(--gold-light);
+}
+
+.rg-submit:hover:not(:disabled) {
+  background: var(--maroon);
+}
+
+.rg-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.rg-switch {
+  margin: 1.6em 0 0;
+  text-align: center;
+  font-size: 0.94em;
+  color: var(--muted);
+}
+
+.rg-switch a,
+.rg-alt-link {
+  color: var(--maroon);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Success state ---------- */
+
+.rg-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1em 0;
+}
+
+.rg-check {
+  width: 4.2em;
+  height: 4.2em;
+  margin-bottom: 1.2em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--gold-light);
+  color: var(--gold-light);
+}
+
+.rg-success p {
+  margin: 0 0 1.8em;
+  color: var(--muted);
+}
+
+.rg-alt-link {
+  margin-top: 1.4em;
+  padding: 0.4em 0.6em;
+  font-size: 0.95em;
+}
+
+/* ---------- Tablet and phones ---------- */
+
+@media (max-width: 900px) {
+  .rg-page {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .rg-aside {
+    padding: 2em 1.4em 2.2em;
+    gap: 1.2em;
+  }
+
+  .rg-aside::before {
+    inset: 0.7em;
+  }
+
+  .rg-aside h2 {
+    max-width: none;
+    font-size: 1.9em;
+    margin-bottom: 0.3em;
+  }
+
+  .rg-aside p:not(.rg-brand) {
+    font-size: 1.15em;
+  }
+
+  .rg-panel {
+    padding: 2em 1.1em 3em;
+  }
+
+  .rg-card {
+    padding: 1.8em 1.4em;
+  }
+}
+
+@media (pointer: coarse) {
+  .rg-field input {
+    min-height: 3.8em;
+  }
+
+  .rg-eye {
+    width: 3.2em;
+    height: 3.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-page * {
+    transition: none !important;
+  }
+}

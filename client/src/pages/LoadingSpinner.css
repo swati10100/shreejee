@@ -1,0 +1,33 @@
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+
+    background: conic-gradient(from 0deg,
+            #2563eb,
+            #93c5fd,
+            transparent 75%);
+
+    animation: spin 0.8s linear infinite;
+
+    -webkit-mask: radial-gradient(farthest-side,
+            transparent calc(100% - 4px),
+            #fff calc(100% - 3px));
+
+    mask: radial-gradient(farthest-side,
+            transparent calc(100% - 4px),
+            #fff calc(100% - 3px));
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
